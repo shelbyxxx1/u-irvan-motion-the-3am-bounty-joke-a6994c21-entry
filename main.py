@@ -34,6 +34,10 @@ def clear_stale_files(out_dir):
 
 
 def main():
+    if not LINE or len(LINE) > 140:
+        print("entry line must be 1-140 characters, got %d" % len(LINE),
+              file=sys.stderr)
+        return 1
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     os.makedirs(out_dir, exist_ok=True)
     clear_stale_files(out_dir)
